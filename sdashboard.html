@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h2>Student Dashboard</h2>
+
+<input id="adm" placeholder="Enter Your Admission No">
+<button onclick="loadData()">View My Data</button>
+
+<h3>Attendance</h3>
+<p id="attendance"></p>
+
+<h3>Marksheet</h3>
+<p id="marksheet"></p>
+
+<h3>Upcoming Events</h3>
+<ul id="events"></ul>
+
+<script>
+function loadData() {
+    let adm = document.getElementById("adm").value;
+
+    let att = localStorage.getItem("attendance_" + adm);
+    let marks = localStorage.getItem("marks_" + adm);
+
+    document.getElementById("attendance").innerText =
+        att ? att + "%" : "No data";
+
+    document.getElementById("marksheet").innerText =
+        marks ? marks : "No data";
+
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+    let list = document.getElementById("events");
+    list.innerHTML = "";
+
+    events.forEach(e => {
+        let li = document.createElement("li");
+        li.innerText = e.title + " (" + e.date + ")";
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h2>Teacher Dashboard</h2>
+
+<h3>Submit Attendance</h3>
+<input id="adm1" placeholder="Admission No">
+<input id="att" placeholder="Attendance %">
+<button onclick="saveAttendance()">Submit Attendance</button>
+
+<h3>Submit Marksheet</h3>
+<input id="adm2" placeholder="Admission No">
+<textarea id="marks" placeholder="Enter Marksheet"></textarea>
+<button onclick="saveMarks()">Submit Marksheet</button>
+
+<h3>Add Event</h3>
+<input id="eventTitle" placeholder="Event Title">
+<input id="eventDate" type="date">
+<button onclick="saveEvent()">Add Event</button>
+
+<script>
+function saveAttendance() {
+    let adm = document.getElementById("adm1").value;
+    let att = document.getElementById("att").value;
+    localStorage.setItem("attendance_" + adm, att);
+    alert("Attendance saved");
+}
+
+function saveMarks() {
+    let adm = document.getElementById("adm2").value;
+    let marks = document.getElementById("marks").value;
+    localStorage.setItem("marks_" + adm, marks);
+    alert("Marksheet saved");
+}
+
+function saveEvent() {
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+    events.push({
+        title: eventTitle.value,
+        date: eventDate.value
+    });
+    localStorage.setItem("events", JSON.stringify(events));
+    alert("Event added");
+}
+</script>
+
+</body>
+</html>
